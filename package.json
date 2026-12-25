@@ -1,0 +1,1 @@
+{"name":"leaddesk-local","version":"3.0.0","private":true,"engines":{"node":">=22.13"},"scripts":{"start":"node server.js","test":"node test.js && node integration.js"}}

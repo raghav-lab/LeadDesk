@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeadDesk • Outreach workspace</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div><strong><span>▸</span> LeadDesk</strong> <small>LOCAL WORKSPACE</small></div><button id="health">Checking Ollama…</button></header>
+<main><div class="bar"><div><h1>Prospect desk</h1><p>Qualify accounts, draft an introduction and review it before export.</p></div>
+<div class="actions"><button id="sample">Load 8 samples</button><button id="add">+ Add prospect</button><button id="upload">Import CSV</button><input hidden type="file" id="file" accept=".csv"><button id="run" class="primary">Generate drafts</button></div></div>
+<div id="stats"></div>
+<div id="note" role="status"></div>
+<div class="grid"><section><div class="bar filters"><input placeholder="Search company or role" aria-label="Search" id="search"><select id="filter" aria-label="Filter status"><option>All statuses</option><option>Ready</option><option>Review</option><option>Approved</option><option>Research</option><option>Suppressed</option><option>Low fit</option><option>Duplicate</option></select></div><div id="rows"></div></section>
+<section id="detail"></section></div>
+<footer><a href="/Prospects.csv" download>Sample CSV</a><a href="/export.csv">Export all records</a><a href="/approved.csv">Export approved drafts</a><span>Stored locally in SQLite · No emails sent</span></footer>
+<details><summary>How qualification works</summary><p>Consumer goods sector 40 points · Sales, IT, transformation or distribution role 25 · Recognized buying signal 35. All three must match. Missing details, company opt-outs and duplicate company–role pairs are held back. Verify each source before approving.</p></details>
+</main>
+<dialog id="dialog"><form id="form"><h2>Add a prospect</h2>
+<label>Company<input required name="company" maxlength="100"></label><label>Sector<input required name="sector" value="FMCG"></label><label>Buyer role<input required name="role" placeholder="Sales Director"></label>
+<label>Business signal<input required name="signal" placeholder="The company is hiring field reps in Jaipur"></label>
+<label>Source URL<input name="source" type="url" placeholder="https://…"></label>
+<label>Company opted out?<select required name="opt_out"><option value="">Select…</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Add to queue</button></div></form></dialog></body></html>
